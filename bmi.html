@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #A8E6CF, #DCEDC1);
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+
+        #full {
+            background-color: #ffffff;
+            width: 360px;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        #full:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #2E7D32;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #C8E6C9;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #2E7D32;
+            background-color: #F1F8E9;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #btn {
+            background-color: #2E7D32;
+            color: #ffffff;
+        }
+
+        #btn:hover {
+            background-color: #1B5E20;
+            transform: scale(1.03);
+        }
+
+        #resetBtn {
+            background-color: #E57373;
+            color: #ffffff;
+        }
+
+        #resetBtn:hover {
+            background-color: #C62828;
+            transform: scale(1.03);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333333;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="full">
+        <h2>BMI Calculator</h2>
+
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (meters)">
+
+        <div class="buttons">
+            <button id="btn">Calculate</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function Calculate() {
+            let weight = Number(document.getElementById("weight").value);
+            let height = Number(document.getElementById("height").value);
+
+            if (weight <= 0 || height <= 0) {
+                document.getElementById("message").textContent =
+                    "Please enter valid height and weight.";
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let roundedBmi = Math.round(bmi * 100) / 100;
+
+            let resultText = "";
+
+            if (roundedBmi < 18.5) {
+                resultText = "You are underweight";
+            } else if (roundedBmi < 25) {
+                resultText = "You are normal weight";
+            } else if (roundedBmi < 30) {
+                resultText = "You are overweight";
+            } else {
+                resultText = "You are obese";
+            }
+
+            document.getElementById("message").textContent =
+                "Your BMI: " + roundedBmi + " — " + resultText;
+        }
+
+        document.getElementById("btn").addEventListener("click", Calculate);
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+            document.getElementById("weight").value = "";
+            document.getElementById("height").value = "";
+            document.getElementById("message").textContent = "";
+        });
+    </script>
+
+</body>
+</html>
+
